@@ -11,6 +11,20 @@ export default function FloatingCTA() {
 
   const isRetreat = pathname?.startsWith("/programs/spring-retreat");
 
+  // 페이지마다 신청 폼 앵커 이름이 달라서(#reservation·#apply·#book) 고정 href 로는
+  // 대상이 없는 페이지에서 버튼이 먹통이 된다. 클릭 시점에 있는 폼으로 보낸다.
+  const goToForm = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    const target = ["apply", "book", "reservation"]
+      .map((id) => document.getElementById(id))
+      .find((el) => el !== null);
+    e.preventDefault();
+    if (target) {
+      target.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.location.href = "/#reservation";
+    }
+  };
+
   // 리트릿 페이지는 담당자가 다름
   const config = isRetreat
     ? {
@@ -47,6 +61,7 @@ export default function FloatingCTA() {
           </a>
           <a
             href={config.reservation}
+            onClick={goToForm}
             className="flex items-center justify-center gap-1.5 flex-[1.5] py-3 bg-gray-900 text-white rounded-xl font-bold text-sm hover:bg-black transition-all"
           >
             <Calendar size={16} /> 신청하기
